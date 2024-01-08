@@ -7,10 +7,12 @@
   let node:HTMLElement, map
 
   onMount(() => {
-    map = new google.maps.Map(node, { zoom:$zoom, center, mapTypeId:$type, rotateControl:false, disableDefaultUI:heading });
+    map = new google.maps.Map(node, { zoom:$zoom, center, mapTypeId:$type, rotateControl:false, disableDefaultUI:heading,
+      streetViewControlOptions: { position: google.maps.ControlPosition.LEFT_CENTER },
+      zoomControlOptions: { position: google.maps.ControlPosition.LEFT_BOTTOM },
+    });
     map.setHeading(heading)
 
-    // google.maps.event.addListener(map, 'tilt_changed', () => tilt = map.getTilt())
     google.maps.event.addListener(map, 'dragend', () => {
       act.set(heading)
       center = map.getCenter()
@@ -36,30 +38,34 @@
 </script>
 
 <aside class={dir} bind:this={node}></aside>
-<span class={dir}>{dir}</span>
+<b class={dir}>{dir}</b>
 
 <style>
+  aside {
+    outline: 1px solid #888;
+  }
   .n { grid-area: n }
   .e { grid-area: e }
   .w { grid-area: w }
   .s { grid-area: s }
 
-  span {
+  /* north-south-east-west markers */
+  b {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 1.5em;
+    font-size: 1.5rem;
+    width : 1.5em;
     height: 1.5em;
-    font-weight: bold;
-    color: yellow;
-    background: #0008;
-    outline: var(--gap) solid var(--bg);
+    color: #666;
+    background: #fffa;
+    /* outline: var(--gap) solid var(--bg); */
     z-index: 1;
     text-transform: uppercase;
+    pointer-events: none;
   }
-  /* north-south-east-west markers */
-  span.n { place-self: end right; }
-  span.e { place-self: end left; }
-  span.w { place-self: start right; }
-  span.s { place-self: start left; }
+  b.n { place-self: end right; }
+  b.e { place-self: end left; }
+  b.w { place-self: start right; }
+  b.s { place-self: start left; }
 </style>

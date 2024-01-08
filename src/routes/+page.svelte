@@ -19,8 +19,7 @@
 {#if center}
 <main>
   <code>
-    lat: {center.lat().toFixed(5)}
-    long: {center.lng().toFixed(5)}
+    lat: {center.lat().toFixed(5)}&nbsp;&nbsp;long: {center.lng().toFixed(5)}
     <!-- zoom: {$zoom} -->
   </code>
 
@@ -42,7 +41,6 @@
     gap: var(--gap);
   }
   code {
-    padding: var(--gap);
     text-align: center;
     grid-area: h;
   }

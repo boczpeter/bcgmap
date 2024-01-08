@@ -9,6 +9,7 @@ body {
   margin: 0;
   /* padding: 1vh; */
   --gap: 0.4rem;
-  --bg: #fff;
+  --bg: #fffcf0;
   background: var(--bg);
+  font-family: sans-serif;
 }

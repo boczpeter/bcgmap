@@ -3,6 +3,3 @@
 </script>
 
 <slot/>
-
-<style>
-</style>
