@@ -5,7 +5,7 @@
   import { zoom } from '$lib/stores'
   import Map from './Map.svelte'
 
-  let node:HTMLElement, center, tilt = 0, type = 'hybrid'
+  let node:HTMLElement, center, type = 'hybrid'
 
   onMount(() => {
     center = new google.maps.LatLng({lat: 47.6677, lng: 19.0759}) // Szentendre
@@ -24,10 +24,10 @@
     <!-- zoom: {$zoom} -->
   </code>
 
-  <Map bind:center bind:tilt dir="n" />
-  <Map bind:center bind:tilt dir="e" heading=90 />
-  <Map bind:center bind:tilt dir="w" heading=270 />
-  <Map bind:center bind:tilt dir="s" heading=180 />
+  <Map bind:center dir="n" />
+  <Map bind:center dir="e" heading={90} />
+  <Map bind:center dir="w" heading={270} />
+  <Map bind:center dir="s" heading={180} />
 </main>
 {/if}
 

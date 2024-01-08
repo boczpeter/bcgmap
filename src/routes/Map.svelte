@@ -2,15 +2,15 @@
   import { onMount } from 'svelte'
   import { act, zoom, type } from '$lib/stores'
 
-  export let center, heading = 0, tilt, dir
+  export let center, heading:number = 0, dir:string
 
   let node:HTMLElement, map
 
   onMount(() => {
     map = new google.maps.Map(node, { zoom:$zoom, center, mapTypeId:$type, rotateControl:false, disableDefaultUI:heading });
-    map.setHeading(heading-0)
+    map.setHeading(heading)
 
-    google.maps.event.addListener(map, 'tilt_changed', () => tilt = map.getTilt())
+    // google.maps.event.addListener(map, 'tilt_changed', () => tilt = map.getTilt())
     google.maps.event.addListener(map, 'dragend', () => {
       act.set(heading)
       center = map.getCenter()
@@ -18,12 +18,12 @@
     google.maps.event.addListener(map, 'zoom_changed', () => {
       act.set(heading)
       zoom.set(map.getZoom())
-      map.setHeading(heading-0)
+      map.setHeading(heading)
     })
     google.maps.event.addListener(map, 'maptypeid_changed', () => {
       act.set(heading)
       type.set(map.getMapTypeId())
-      map.setHeading(heading-0)
+      map.setHeading(heading)
     })
   })
 
